@@ -1,0 +1,165 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const navItems = [
+	{ label: "Home", href: "/" },
+	{ label: "RuRuComms", href: "/ruru" },
+	{ label: "Mods", href: "/ruru/mods" },
+];
+
+// Keep these in sync with the jar in public/mods/.
+const mod = {
+	name: "Homebrew",
+	version: "0.3.2",
+	file: "homebrew-0.3.2.jar",
+	size: "38.7 KB",
+	sha256: "a88c78a305057668df96cf144a4b5810a4fa57edd73552b38839acf19d386de0",
+	minecraft: "26.3",
+	loader: "0.20.1",
+	fabricApi: "0.165.0+26.3",
+};
+---
+
+<Layout
+	title="RuRu Server Mods"
+	description="Download the mods required to join the RuRu Minecraft server."
+	navigationItems={navItems}
+>
+	<div class="container mx-auto max-w-3xl px-4 py-16">
+		<h1 class="text-4xl font-bold tracking-tight text-slate-50 md:text-5xl">
+			RuRu Server Mods
+		</h1>
+		<p class="mt-4 text-lg text-slate-300/80">
+			You need these to join the server. Without them your client gets kicked
+			when the server sends its item and block registry.
+		</p>
+
+		<!-- Required mod -->
+		<section class="site-card mt-10 p-6">
+			<div class="flex flex-wrap items-baseline justify-between gap-2">
+				<h2 class="text-xl font-semibold text-slate-50">
+					{mod.name}
+					<span class="text-[var(--site-accent)]">v{mod.version}</span>
+				</h2>
+				<span class="text-sm text-slate-300/60">{mod.size}</span>
+			</div>
+			<p class="mt-2 text-slate-300/80">
+				The server's custom content — ducks and the rest of the homebrew
+				additions.
+			</p>
+			<a
+				href={`/mods/${mod.file}`}
+				download
+				class="mt-5 inline-block rounded-lg bg-[var(--site-accent-strong)] px-5 py-2.5 font-semibold text-white transition hover:bg-[var(--site-accent)]"
+			>
+				Download {mod.file}
+			</a>
+			<p class="mt-4 break-all font-mono text-xs text-slate-400/70">
+				sha256: {mod.sha256}
+			</p>
+		</section>
+
+		<!-- Also required -->
+		<section class="site-card mt-6 p-6">
+			<h2 class="text-xl font-semibold text-slate-50">You also need</h2>
+			<ul class="mt-3 space-y-2 text-slate-300/80">
+				<li>
+					<span class="font-semibold text-slate-100">
+						Minecraft {mod.minecraft}
+					</span>
+					with
+					<span class="font-semibold text-slate-100">
+						Fabric Loader {mod.loader}
+					</span>
+					— get the loader from
+					<a
+						href="https://fabricmc.net/use/installer/"
+						class="text-[var(--site-accent)] underline"
+						target="_blank"
+						rel="noopener noreferrer">fabricmc.net</a
+					>.
+				</li>
+				<li>
+					<span class="font-semibold text-slate-100">
+						Fabric API {mod.fabricApi}
+					</span>
+					— from
+					<a
+						href="https://modrinth.com/mod/fabric-api/versions?g=26.3"
+						class="text-[var(--site-accent)] underline"
+						target="_blank"
+						rel="noopener noreferrer">Modrinth</a
+					>. Version must match; a build for another Minecraft version will not
+					load.
+				</li>
+			</ul>
+		</section>
+
+		<!-- Install -->
+		<section class="site-card mt-6 p-6">
+			<h2 class="text-xl font-semibold text-slate-50">How to install</h2>
+			<ol class="mt-3 list-decimal space-y-2 pl-5 text-slate-300/80">
+				<li>
+					Install Fabric Loader {mod.loader} for Minecraft {mod.minecraft}, then
+					launch that profile once so it creates its folders.
+				</li>
+				<li>
+					Open your mods folder:
+					<code
+						class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-sm text-slate-100"
+					>
+						%appdata%\.minecraft\mods
+					</code>
+					on Windows,
+					<code
+						class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-sm text-slate-100"
+					>
+						~/Library/Application Support/minecraft/mods
+					</code>
+					on macOS, or
+					<code
+						class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-sm text-slate-100"
+					>
+						~/.minecraft/mods
+					</code>
+					on Linux.
+				</li>
+				<li>Drop both jars in — {mod.file} and the Fabric API jar.</li>
+				<li>Launch the Fabric profile and join the server.</li>
+			</ol>
+			<p class="mt-4 text-sm text-slate-300/60">
+				Using a launcher like Prism, MultiMC or ATLauncher? Add the jars to that
+				instance's own mods folder instead.
+			</p>
+		</section>
+
+		<!-- Troubleshooting -->
+		<section class="site-card mt-6 p-6">
+			<h2 class="text-xl font-semibold text-slate-50">If it doesn't work</h2>
+			<ul class="mt-3 space-y-2 text-slate-300/80">
+				<li>
+					<span class="font-semibold text-slate-100">
+						Kicked when joining, or missing-registry errors
+					</span>
+					— {mod.file} isn't loading. Check it's in the mods folder of the
+					profile you actually launched.
+				</li>
+				<li>
+					<span class="font-semibold text-slate-100">Game won't start</span> —
+					you likely have a Fabric API build for the wrong Minecraft version. It
+					must be {mod.fabricApi}.
+				</li>
+				<li>
+					<span class="font-semibold text-slate-100">
+						"Requires version 26.3 of minecraft"
+					</span>
+					— the Fabric profile is on a different Minecraft version.
+				</li>
+				<li>
+					<span class="font-semibold text-slate-100">Can't connect at all</span>
+					— the server is whitelisted. Ask Rutledge to add your username.
+				</li>
+			</ul>
+		</section>
+	</div>
+</Layout>

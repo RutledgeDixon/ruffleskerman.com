@@ -1,5 +1,20 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "devCommand": "astro dev --port $PORT"
+  "devCommand": "astro dev --port $PORT",
+  "headers": [
+    {
+      "source": "/mods/(.*)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/java-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        }
+      ]
+    }
+  ]
 }
