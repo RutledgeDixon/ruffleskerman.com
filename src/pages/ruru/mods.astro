@@ -13,26 +13,14 @@ const builds = [
 	{
 		server: "Main server",
 		blurb: "The server's custom content — ducks and the rest of the homebrew additions.",
-		version: "0.3.2",
-		file: "homebrew-0.3.2.jar",
-		size: "38.7 KB",
-		sha256: "a88c78a305057668df96cf144a4b5810a4fa57edd73552b38839acf19d386de0",
-		minecraft: "26.3",
+		version: "0.3.3",
+		file: "homebrew-0.3.3.jar",
+		size: "38.8 KB",
+		sha256: "c114436398f504d4d0908e8fa490732ade5ea4aaf941a69983119929a0b7877b",
+		minecraft: "26.4",
 		loader: "0.20.1",
-		fabricApi: "0.165.0+26.3",
-		apiLink: "https://modrinth.com/mod/fabric-api/versions?g=26.3",
-	},
-	{
-		server: "Manhunt server",
-		blurb: "The same mod built for the older Manhunt world, which still runs Minecraft 26.2.",
-		version: "0.3.1",
-		file: "homebrew-0.3.1.jar",
-		size: "38.7 KB",
-		sha256: "1e8fba80dc0af3dd78bd69936082a97a70605ae8cd8936d46dbbb10b545856ca",
-		minecraft: "26.2",
-		loader: "0.19.5",
-		fabricApi: "0.159.0+26.2",
-		apiLink: "https://modrinth.com/mod/fabric-api/versions?g=26.2",
+		fabricApi: "0.169.3+26.4",
+		apiLink: "https://modrinth.com/mod/fabric-api/versions?g=26.4",
 	},
 ];
 ---
@@ -51,8 +39,8 @@ const builds = [
 			server sends its item and block registry.
 		</p>
 		<p class="mt-3 text-slate-300/80">
-			Pick the build that matches the server you're joining — the two are not
-			interchangeable, because each is tied to its own Minecraft version.
+			The build is tied to one Minecraft version — the one listed below. An
+			older jar won't load on a newer game, or the other way round.
 		</p>
 
 		{
@@ -182,8 +170,8 @@ const builds = [
 					<span class="font-semibold text-slate-100">
 						"Requires version … of minecraft"
 					</span>
-					— you're running the wrong build for that server. 0.3.2 is for 26.3,
-					0.3.1 is for 26.2.
+					— you're running an older build. 0.3.3 needs Minecraft 26.4; earlier
+					jars won't load on it.
 				</li>
 				<li>
 					<span class="font-semibold text-slate-100">Can't connect at all</span>
